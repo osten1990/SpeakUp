@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>SpeakUp v1.0 — Руководство пользователя</title>
+    <style>
+        :root {
+            --bg-color: #0F0D15;
+            --card-bg: #1A1726;
+            --card-border: #2A253D;
+            --primary: #A886FF;
+            --primary-variant: #6750A4;
+            --primary-container: #28223D;
+            --text-main: #F3EFFA;
+            --text-sub: #B1A9C4;
+            --accent-green: #3DDC84;
+            --accent-blue: #4D9CFF;
+            --accent-orange: #FF9800;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        /* Hero Header */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, rgba(103, 80, 164, 0.3) 0%, rgba(168, 134, 255, 0.1) 100%);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .app-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-variant), var(--primary));
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            box-shadow: 0 10px 25px rgba(168, 134, 255, 0.3);
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #FFFFFF, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            color: var(--text-sub);
+            max-width: 650px;
+            margin: 0 auto 20px auto;
+        }
+
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .badge {
+            background-color: var(--primary-container);
+            color: var(--primary);
+            border: 1px solid var(--primary-variant);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge.green {
+            background-color: rgba(61, 220, 132, 0.15);
+            color: var(--accent-green);
+            border-color: var(--accent-green);
+        }
+
+        .badge.blue {
+            background-color: rgba(77, 156, 255, 0.15);
+            color: var(--accent-blue);
+            border-color: var(--accent-blue);
+        }
+
+        /* Section Layout */
+        section {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 10px;
+        }
+
+        /* Feature Grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: var(--primary-container);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 20px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+        }
+
+        .feature-card h3 {
+            font-size: 1.15rem;
+            color: #FFFFFF;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            color: var(--text-sub);
+        }
+
+        /* List Styling */
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 12px;
+            font-size: 0.98rem;
+            color: var(--text-main);
+        }
+
+        li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent-green);
+            font-weight: bold;
+        }
+
+        /* Callout Box */
+        .callout {
+            background: rgba(255, 152, 0, 0.1);
+            border-left: 4px solid var(--accent-orange);
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 0.92rem;
+            color: var(--text-sub);
+        }
+
+        .callout strong {
+            color: var(--accent-orange);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--text-sub);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--card-border);
+            margin-top: 20px;
+        }
+
+        footer strong {
+            color: var(--primary);
+        }
+
+        /* Responsive Adaptations for Mobile & Tablets */
+        @media (max-width: 768px) {
+            body {
+                padding: 12px;
+            }
+
+            header {
+                padding: 25px 15px;
+                border-radius: 16px;
+                margin-bottom: 20px;
+            }
+
+            .app-icon {
+                width: 64px;
+                height: 64px;
+                font-size: 32px;
+                border-radius: 16px;
+                margin-bottom: 12px;
+            }
+
+            h1 {
+                font-size: 1.85rem;
+            }
+
+            .tagline {
+                font-size: 0.95rem;
+                margin-bottom: 15px;
+            }
+
+            .badges {
+                gap: 6px;
+            }
+
+            .badge {
+                padding: 4px 10px;
+                font-size: 0.78rem;
+            }
+
+            section {
+                padding: 20px 16px;
+                border-radius: 14px;
+                margin-bottom: 18px;
+            }
+
+            h2 {
+                font-size: 1.25rem;
+                margin-bottom: 15px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .feature-card {
+                padding: 16px;
+            }
+
+            .feature-card h3 {
+                font-size: 1.05rem;
+            }
+
+            .feature-card p {
+                font-size: 0.9rem;
+            }
+
+            li {
+                font-size: 0.92rem;
+                margin-bottom: 10px;
+            }
+
+            .callout {
+                padding: 12px 15px;
+                font-size: 0.88rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Header -->
+        <header>
+            <div class="app-icon">🎧</div>
+            <h1>SpeakUp</h1>
+            <p class="tagline">Универсальное Android-приложение для озвучивания уведомлений мессенджеров и входящих вызовов в любых Bluetooth и проводных наушниках.</p>
+            <div class="badges">
+                <span class="badge green">100% Offline</span>
+                <span class="badge blue">Bluetooth A2DP/SCO</span>
+                <span class="badge blue">Проводные 3.5mm / Type-C</span>
+                <span class="badge">Text Normalizer</span>
+                <span class="badge green">Без рекламы и скрыто из задач</span>
+            </div>
+        </header>
+
+        <!-- About Project -->
+        <section>
+            <h2>📌 О проекте</h2>
+            <p><strong>SpeakUp</strong> — это независимый аналог фирменных экосистемных функций (Samsung One UI / Galaxy Wearable), предназначенный для работы на <strong>абсолютно любых смартфонах</strong> (Samsung, Xiaomi/HyperOS, Huawei/EMUI, Oppo/ColorOS, Vivo, Google Pixel) и с <strong>любыми наушниками</strong>.</p>
+            <br>
+            <p>Приложение работает в фоновом режиме 24/7, перехватывает сообщения из выбранных вами мессенджеров и вызовы, определяет отправителя и зачитывает их голосом прямо в наушники с автоматическим приглушением фоновой музыки.</p>
+        </section>
+
+        <!-- Main Features -->
+        <section>
+            <h2>🚀 Ключевой функционал приложения</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>💬 Озвучивание уведомлений</h3>
+                    <p>Глубокий разбор уведомлений от Telegram, WhatsApp, SMS, Viber, VK, Instagram. Четкая структура фразы: <em>«[Источник]. Сообщение от [Имя]: [Текст]»</em>.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📞 Озвучивание входящих вызовов</h3>
+                    <p>Автоматическое определение имени контакта из телефонной книги при входящем звонке и его зачитывание во время рингтона.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🎧 Поддержка любых наушников</h3>
+                    <p>Раздельный выбор проводных (3.5 мм / Type-C) и Bluetooth-наушников. Для Bluetooth доступен множественный выбор целевых гарнитур галочками.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🔒 Режим «Только при выключенном экране»</h3>
+                    <p>При включении этого тумблера сообщения зачитываются только когда смартфон заблокирован. Если экран включен — озвучивание не беспокоит.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🗣️ Выбор любого TTS движка и голоса</h3>
+                    <p>Поддержка сторонних движков (RHVoice, Yandex TTS, Samsung TTS, Google TTS) с выбором дикторского голоса, настройкой скорости и тональности.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🧹 Умное очищение текста</h3>
+                    <p>Замена длинных URL-ссылок на "ссылка", очистка эмодзи, расшифровка чат-сокращений ("спс" → "спасибо", "пж" → "пожалуйста", "руб" → "рублей").</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Background Execution & Stealth Mode -->
+        <section>
+            <h2>🥷 Работа в фоне и режим инкогнито</h2>
+            <ul>
+                <li><strong>Скрытие из списка недавних задач (Recents)</strong>: Приложение настроено с <code>excludeFromRecents="true"</code>, поэтому оно не отображается в меню свайпа задач и не засоряет диспетчер.</li>
+                <li><strong>Автоматический перезапуск 24/7</strong>: Системная служба удерживается операционной системой Android непрерывно.</li>
+            </ul>
+
+            <div class="callout">
+                <strong>💡 Важно для владельцев Xiaomi, Huawei, Oppo, Vivo:</strong><br>
+                Чтобы менеджер батареи прошивок (MIUI/HyperOS, EMUI, ColorOS) не закрывал сервис в фоне, включите тумблер <em>«Автозапуск»</em> и выберите режим <em>«Без ограничений»</em> в свойствах приложения SpeakUp.
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p><strong>SpeakUp ver. 1.0</strong> — developed by <strong>Osten</strong></p>
+        </footer>
+    </div>
+</body>
+</html>
